@@ -1,0 +1,37 @@
+replicaCount: 1
+
+backend:
+  image:
+    repository: hackhaton-2phase4-backend
+    tag: latest
+    pullPolicy: Never
+  service:
+    type: NodePort
+    port: 8000
+    nodePort: 30800
+  env:
+    DATABASE_URL: "postgresql://user:password@postgres-service:5432/todo_app"
+    SECRET_KEY: "your-secret-key-here"
+
+frontend:
+  image:
+    repository: hackhaton-2phase4-frontend
+    tag: latest
+    pullPolicy: Never
+  service:
+    type: NodePort
+    port: 3000
+    nodePort: 30300
+
+postgres:
+  image:
+    repository: postgres
+    tag: "15"
+  service:
+    port: 5432
+  env:
+    POSTGRES_DB: "todo_app"
+    POSTGRES_USER: "user"
+    POSTGRES_PASSWORD: "password"
+  persistence:
+    size: 1Gi
